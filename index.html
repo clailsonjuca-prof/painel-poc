@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Resultados – 3º Anos</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="titulo">Painel de Resultados – 3º Anos</h1>
+    <small id="nomeArq">Nenhuma planilha carregada</small>
+  </div>
+  <div class="acoes">
+    <button id="telaCheia" type="button" class="btn-claro" aria-pressed="false" title="Tela cheia (Esc para sair)">⛶ Tela cheia</button>
+    <label class="file">📂 Carregar planilha (.xlsx)
+      <input type="file" id="arquivo" accept=".xlsx,.xls">
+    </label>
+  </div>
+</header>
+
+<main id="app">
+  <section class="boasvindas">
+    <h2>Selecione uma planilha</h2>
+    <p>O painel identifica o tipo de planilha automaticamente pelo nome das abas:</p>
+    <ul>
+      <li><b>Alunos</b> → Acertos por disciplina (% e faixas)</li>
+      <li><b>Detalhe</b> → Análise de questões</li>
+      <li><b>Notas</b> → Notas por disciplina</li>
+    </ul>
+  </section>
+</main>
+<script src="app.js"></script>
+<script>
+  // Botão de tela cheia (Fullscreen API)
+  (() => {
+    const btn = document.getElementById("telaCheia");
+    const el = document.documentElement;
+    const pedir = el.requestFullscreen || el.webkitRequestFullscreen;
+    const sair = document.exitFullscreen || document.webkitExitFullscreen;
+    const ativo = () => document.fullscreenElement || document.webkitFullscreenElement;
+    if (!pedir) { btn.hidden = true; return; }
+
+    btn.addEventListener("click", () => {
+      try { ativo() ? sair.call(document) : pedir.call(el); }
+      catch (err) { alert("Não foi possível alternar a tela cheia: " + err.message); }
+    });
+    const atualizar = () => {
+      const on = !!ativo();
+      btn.textContent = on ? "✕ Sair da tela cheia" : "⛶ Tela cheia";
+      btn.setAttribute("aria-pressed", on);
+    };
+    document.addEventListener("fullscreenchange", atualizar);
+    document.addEventListener("webkitfullscreenchange", atualizar);
+  })();
+</script>
+</body>
+</html>
